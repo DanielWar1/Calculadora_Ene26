@@ -28,10 +28,3 @@ if __name__ == "__main__":
 
         else:
             print("Opción no válida, por favor seleccione una opción del menú")
-
-#a = float(input("Digite o primeiro número: "))
-#b = float(input("Digite o segundo número: "))
-
-#resultado = round (a + b, 2)
-
-#print("La suma de ", a, " + ", b, " es: ", resultado)
