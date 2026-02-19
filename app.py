@@ -19,6 +19,18 @@ def division(a,b):
         return None
     return round(a / b, 2)
 
+def input_number(prompt):
+    while True:
+        s = input(prompt).strip()
+        if s == "":
+            print("Entrada vacía. Intente de nuevo.")
+            continue
+        s = s.replace(',', '.')
+        try:
+            return float(s)
+        except ValueError:
+            print("Número inválido. Use 1.5 o 1,5 por ejemplo. Intente de nuevo.")
+
 if __name__ == "__main__":
 
     while True:
@@ -31,20 +43,20 @@ if __name__ == "__main__":
                 break
 
             if op == "1":
-                a = float(input("Digite el primer número: "))
-                b = float(input("Digite el segundo número: "))
+                a = input_number("Digite el primer número: ")
+                b = input_number("Digite el segundo número: ")
                 resultado = suma(a,b)
                 print("La suma de ", a, " + ", b, " es: ", resultado)
 
             if op == "2":
-                a = float(input("Digite el primer número: "))
-                b = float(input("Digite el segundo número: "))
+                a = input_number("Digite el primer número: ")
+                b = input_number("Digite el segundo número: ")
                 resultado = resta(a,b)
                 print("La resta de ", a, " - ", b, " es: ", resultado)
 
             if op == "3":
-                a = float(input("Digite el primer número: "))
-                b = float(input("Digite el segundo número: "))
+                a = input_number("Digite el primer número: ")
+                b = input_number("Digite el segundo número: ")
                 resultado = division(a,b)
                 if resultado is None:
                     print("Error: División por cero no permitida")
